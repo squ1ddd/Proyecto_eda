@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: quent/eda:ulima   # le tag qui apparaîtra dans Docker Desktop
+    container_name: eda
+    # Monte le code local -> édition en live dans ton IDE
+    volumes:
+      - .:/app
+    # Variables si besoin
+    # Expose un port si tu fais un service web (ex: FastAPI/Flask)
+    # ports:
+    #   - "8000:8000"
+    # Redémarre automatiquement après reboot
+    restart: unless-stopped
+    
